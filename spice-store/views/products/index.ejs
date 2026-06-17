@@ -34,7 +34,7 @@
     <% products.forEach(function(p) { %>
       <div class="col-md-3 mb-4">
         <div class="card h-100">
-          <img src="<%= p.image_url || '/images/placeholder.jpg' %>" class="card-img-top" alt="<%= p.name %>" onerror="this.src='/images/placeholder.jpg'" />
+          <img src="<%= p.image_url || '/images/placeholder.jpg' %>" class="card-img-top" alt="<%= p.name %>" onerror="this.onerror=null;this.src='/images/placeholder.jpg'" />
           <div class="card-body">
             <h5 class="card-title"><%= p.name %></h5>
             <p class="card-text text-muted"><%= p.category_name %> &middot; <%= p.unit %></p>

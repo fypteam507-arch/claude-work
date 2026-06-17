@@ -7,7 +7,7 @@
   <%- include('../partials/messages') %>
   <div class="row">
     <div class="col-md-5">
-      <img src="<%= product.image_url || '/images/placeholder.jpg' %>" class="img-fluid rounded" alt="<%= product.name %>" onerror="this.src='/images/placeholder.jpg'" />
+      <img src="<%= product.image_url || '/images/placeholder.jpg' %>" class="img-fluid rounded" alt="<%= product.name %>" onerror="this.onerror=null;this.src='/images/placeholder.jpg'" />
     </div>
     <div class="col-md-7">
       <h2><%= product.name %></h2>
