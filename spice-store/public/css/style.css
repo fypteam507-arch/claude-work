@@ -1,0 +1,13 @@
+body {
+  background-color: #fdf8f2;
+}
+
+.card-img-top {
+  height: 180px;
+  object-fit: cover;
+  background: #eee;
+}
+
+.navbar-brand {
+  font-weight: 700;
+}

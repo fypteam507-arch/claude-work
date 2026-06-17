@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><%- include('../../partials/head', { title: 'Manage Categories' }) %></head>
+<body>
+<%- include('../../partials/navbar') %>
+<div class="container mt-4">
+  <%- include('../../partials/messages') %>
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <h2>Manage Categories</h2>
+    <a href="/admin/categories/new" class="btn btn-success">+ New Category</a>
+  </div>
+  <table class="table">
+    <thead><tr><th>Name</th><th>Description</th><th></th></tr></thead>
+    <tbody>
+      <% categories.forEach(function(c) { %>
+        <tr>
+          <td><%= c.name %></td>
+          <td><%= c.description %></td>
+          <td class="d-flex gap-1">
+            <a href="/admin/categories/<%= c.id %>/edit" class="btn btn-sm btn-outline-primary">Edit</a>
+            <form method="POST" action="/admin/categories/<%= c.id %>/delete" onsubmit="return confirm('Delete this category?');">
+              <button class="btn btn-sm btn-outline-danger">Delete</button>
+            </form>
+          </td>
+        </tr>
+      <% }) %>
+    </tbody>
+  </table>
+</div>
+</body>
+</html>

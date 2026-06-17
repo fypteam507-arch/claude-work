@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><%- include('../partials/head', { title: product.name }) %></head>
+<body>
+<%- include('../partials/navbar') %>
+<div class="container mt-4">
+  <%- include('../partials/messages') %>
+  <div class="row">
+    <div class="col-md-5">
+      <img src="<%= product.image_url || '/images/placeholder.jpg' %>" class="img-fluid rounded" alt="<%= product.name %>" onerror="this.src='/images/placeholder.jpg'" />
+    </div>
+    <div class="col-md-7">
+      <h2><%= product.name %></h2>
+      <p class="text-muted"><%= product.category_name %> &middot; <%= product.unit %></p>
+      <p><%= product.description %></p>
+      <h4>Rs. <%= Number(product.price).toFixed(2) %></h4>
+      <p class="<%= product.stock_qty === 0 ? 'text-danger' : 'text-success' %>">
+        <%= product.stock_qty === 0 ? 'Out of stock' : product.stock_qty + ' available' %>
+      </p>
+      <% if (currentUser && currentUser.role === 'customer' && product.stock_qty > 0) { %>
+        <form method="POST" action="/cart/add/<%= product.id %>" class="d-flex gap-2">
+          <input type="number" name="quantity" value="1" min="1" max="<%= product.stock_qty %>" class="form-control" style="max-width: 100px;" />
+          <button class="btn btn-success">Add to Cart</button>
+        </form>
+      <% } else if (!currentUser) { %>
+        <a href="/auth/login" class="btn btn-success">Login to purchase</a>
+      <% } %>
+      <a href="/products" class="btn btn-link mt-2">&larr; Back to shop</a>
+    </div>
+  </div>
+</div>
+</body>
+</html>

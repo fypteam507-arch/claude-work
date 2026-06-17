@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><%- include('../partials/head', { title: 'My Orders' }) %></head>
+<body>
+<%- include('../partials/navbar') %>
+<div class="container mt-4">
+  <%- include('../partials/messages') %>
+  <h2>My Orders</h2>
+  <% if (orders.length === 0) { %>
+    <p>You have no orders yet.</p>
+  <% } else { %>
+    <table class="table">
+      <thead><tr><th>Order #</th><th>Date</th><th>Status</th><th>Total</th><th></th></tr></thead>
+      <tbody>
+        <% orders.forEach(function(o) { %>
+          <tr>
+            <td>#<%= o.id %></td>
+            <td><%= new Date(o.order_date).toLocaleString() %></td>
+            <td><span class="badge bg-secondary"><%= o.status %></span></td>
+            <td>Rs. <%= Number(o.total_amount).toFixed(2) %></td>
+            <td><a href="/orders/<%= o.id %>" class="btn btn-sm btn-outline-success">View</a></td>
+          </tr>
+        <% }) %>
+      </tbody>
+    </table>
+  <% } %>
+</div>
+</body>
+</html>

@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><%- include('../../partials/head', { title: category ? 'Edit Category' : 'New Category' }) %></head>
+<body>
+<%- include('../../partials/navbar') %>
+<div class="container mt-4" style="max-width: 500px;">
+  <%- include('../../partials/messages') %>
+  <h2><%= category ? 'Edit Category' : 'New Category' %></h2>
+  <form method="POST" action="<%= category ? '/admin/categories/' + category.id : '/admin/categories' %>">
+    <div class="mb-3">
+      <label class="form-label">Name</label>
+      <input type="text" name="name" class="form-control" value="<%= category ? category.name : '' %>" required />
+    </div>
+    <div class="mb-3">
+      <label class="form-label">Description</label>
+      <textarea name="description" class="form-control"><%= category ? category.description : '' %></textarea>
+    </div>
+    <button class="btn btn-success"><%= category ? 'Update' : 'Create' %> Category</button>
+  </form>
+</div>
+</body>
+</html>

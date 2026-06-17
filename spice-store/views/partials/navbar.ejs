@@ -1,0 +1,25 @@
+<nav class="navbar navbar-expand-lg navbar-dark bg-success">
+  <div class="container">
+    <a class="navbar-brand" href="/products">🌶️ Spice Store</a>
+    <div class="navbar-nav ms-auto d-flex flex-row gap-3 align-items-center">
+      <a class="nav-link text-white" href="/products">Shop</a>
+      <% if (currentUser) { %>
+        <% if (currentUser.role === 'customer') { %>
+          <a class="nav-link text-white" href="/cart">Cart</a>
+          <a class="nav-link text-white" href="/orders">My Orders</a>
+        <% } else { %>
+          <a class="nav-link text-white" href="/admin/products">Products</a>
+          <a class="nav-link text-white" href="/admin/categories">Categories</a>
+          <a class="nav-link text-white" href="/admin/orders">Orders</a>
+        <% } %>
+        <span class="text-white">Hi, <%= currentUser.name %></span>
+        <form action="/auth/logout" method="POST" class="m-0">
+          <button class="btn btn-sm btn-outline-light">Logout</button>
+        </form>
+      <% } else { %>
+        <a class="nav-link text-white" href="/auth/login">Login</a>
+        <a class="nav-link text-white" href="/auth/register">Register</a>
+      <% } %>
+    </div>
+  </div>
+</nav>

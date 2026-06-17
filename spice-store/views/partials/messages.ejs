@@ -1,0 +1,10 @@
+<% if (messages.error && messages.error.length) { %>
+  <% messages.error.forEach(function(msg) { %>
+    <div class="alert alert-danger"><%= msg %></div>
+  <% }) %>
+<% } %>
+<% if (messages.success && messages.success.length) { %>
+  <% messages.success.forEach(function(msg) { %>
+    <div class="alert alert-success"><%= msg %></div>
+  <% }) %>
+<% } %>

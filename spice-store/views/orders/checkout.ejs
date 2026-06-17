@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><%- include('../partials/head', { title: 'Checkout' }) %></head>
+<body>
+<%- include('../partials/navbar') %>
+<div class="container mt-4">
+  <%- include('../partials/messages') %>
+  <h2>Checkout</h2>
+  <ul class="list-group mb-3">
+    <% items.forEach(function(i) { %>
+      <li class="list-group-item d-flex justify-content-between">
+        <span><%= i.name %> x <%= i.quantity %></span>
+        <span>Rs. <%= Number(i.subtotal).toFixed(2) %></span>
+      </li>
+    <% }) %>
+    <li class="list-group-item d-flex justify-content-between fw-bold">
+      <span>Total</span><span>Rs. <%= total.toFixed(2) %></span>
+    </li>
+  </ul>
+  <form method="POST" action="/orders/checkout">
+    <div class="mb-3">
+      <label class="form-label">Shipping Address</label>
+      <textarea name="shippingAddress" class="form-control" required minlength="5"><%= currentUser ? '' : '' %></textarea>
+    </div>
+    <button class="btn btn-success">Place Order</button>
+  </form>
+</div>
+</body>
+</html>
